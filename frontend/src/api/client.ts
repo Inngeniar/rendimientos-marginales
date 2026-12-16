@@ -96,6 +96,17 @@ export async function exportExcel(rows: BaselineResult[]): Promise<Blob> {
   return data;
 }
 
+export interface PipelinePricingStageInput {
+  name: string;
+  category: string;
+  avg_time_minutes: number;
+  bot_avg_time_minutes: number;
+  mode: "human" | "bot" | "mix";
+  human_role?: "auxiliar" | "tecnico";
+  pass_through_rate: number;
+  share_bot_pool: boolean;
+}
+
 export async function simulatePricing(
   process: ProcessConfig,
   human_profile: ResourceProfile,
@@ -104,7 +115,9 @@ export async function simulatePricing(
   avg_invoice_value = 350_000,
   success_fee_pct = 0.025,
   profitability_weight = 0.5,
-  min_acceptance_threshold = 75
+  min_acceptance_threshold = 75,
+  pipeline_stages?: PipelinePricingStageInput[],
+  tecnico_monthly_cost = 3_800_000
 ): Promise<PricingSimulationResult> {
   const { data } = await api.post<PricingSimulationResult>("/simulate/pricing", {
     process,
@@ -115,6 +128,8 @@ export async function simulatePricing(
     success_fee_pct,
     profitability_weight,
     min_acceptance_threshold,
+    pipeline_stages: pipeline_stages ?? null,
+    tecnico_monthly_cost,
   });
   return data;
 }

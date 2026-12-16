@@ -692,6 +692,8 @@ export function App() {
             processCfg={processCfg}
             humanProfile={humanProfile}
             botProfile={botProfile}
+            pipelineStages={pipelineStages}
+            tecnicoMonthlyCost={tecnicoMonthlyCost}
             onResultChange={setPricingResult}
           />
         )}
